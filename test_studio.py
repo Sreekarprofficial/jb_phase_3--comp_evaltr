@@ -133,6 +133,21 @@ def test_customer_permissions(client):
     assert login(1).is_success
     assert buyer.get('/my-complaints').json()['cases']==[]
 
+@pytest.mark.parametrize('invoice',[None,b'not an invoice'])
+def test_customer_can_submit_without_readable_invoice(client,invoice):
+    buyer=TestClient(app,headers={'X-Studio':'1'})
+    assert buyer.post('/auth/demo-customer').is_success
+    files={'invoice':('invoice.txt',invoice,'text/plain')} if invoice else None
+    response=buyer.post('/my-complaints',data=dict(
+        key='DS-1042',contact='customer@example.test',
+        message='These headphones arrived damaged.'
+    ),files=files)
+    assert response.status_code==202,response.text
+    cases=buyer.get('/my-complaints').json()['cases']
+    assert len(cases)==1
+    if invoice:
+        assert cases[0]['status']=='Under review'
+
 def test_email_delivery_local_mock(client,monkeypatch):
     from unittest.mock import MagicMock
     import notifications

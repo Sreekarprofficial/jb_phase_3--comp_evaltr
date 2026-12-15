@@ -127,10 +127,6 @@ async def investigate(u,key,amount,purchased,message,invoice,customer=None,provi
     if not o or len(message.strip())<5:raise HTTPException(422,'Select a known order and describe the issue.')
     data=await invoice.read(3000001) if invoice else b''
     if len(data)>3000000 or (invoice and not data):raise HTTPException(422,'Provide a nonempty file under 3 MB.')
-    if data and customer:
-        parsed,invalid=await asyncio.to_thread(extract,data)
-        if invalid:
-            raise HTTPException(422,'We could not read an invoice. Upload a clear invoice with an order number and total, or remove the file to continue without it.')
     x=dict(contact=contact,demo=u.startswith('demo:'),customer=customer,id=uuid.uuid4().hex,key=key,order=o,message=message,amount=amount,purchased=str(purchased),events=[],status='Investigating',refund=0,reason='',created=now())
     with db() as c:
         notifications.prepare(c,x)

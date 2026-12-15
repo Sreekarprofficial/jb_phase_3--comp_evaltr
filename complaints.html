@@ -44,7 +44,7 @@ upload.onchange=async()=>{
  const value=await res.json();if(id!==ticket)return
  if(!res.ok)throw Error(value.detail||'Could not read the invoice.')
  parsed=value;report();$('send').disabled=false
- }catch(e){if(id===ticket){$('check').className='note warn';$('check').textContent=e.message+' Replace or remove this file to continue.'}}
+ }catch(e){if(id===ticket){$('check').className='note warn';$('check').textContent=file.size>3000000?e.message+' Remove this file to submit without an invoice.':'We could not read this invoice. You can still submit it for store review, or remove it and continue without an invoice.';$('send').disabled=file.size>3000000}}
 }
 $('manual').oninput=report
 function receipt(on){
