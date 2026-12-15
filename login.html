@@ -1,0 +1,37 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dissolver</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#16313b;font:15px/1.5 system-ui,sans-serif}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102932;color:white;padding:16px 6%}strong{font-size:23px;letter-spacing:-1px}i{color:#77e3bf;font-style:normal}main{max-width:970px;margin:48px auto;padding:0 18px}h1{letter-spacing:-1.3px;font-size:34px;margin:0}p{margin:5px 0 18px;color:#59707c}h2{font-size:19px;margin:0 0 12px}section{border-radius:18px;padding:24px;background:white;border:1px solid #dce6ea;min-width:0}label{display:block;font-size:13px;font-weight:600;margin-top:14px}input,select,textarea,button{font:inherit;color:inherit;background:white;padding:12px;border:1px solid #d8e1e4;border-radius:9px}input,select,textarea{font-size:15px;font-weight:400;width:100%;margin-top:5px;resize:vertical}button{font-weight:600;cursor:pointer}button:hover{border-color:#07967c}button:disabled{opacity:.6}button.go{background:#067963;color:white;border:0;margin:16px 0 6px;width:100%}small{color:#667982}header button{background:none;border-color:#52747c;margin-left:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:24px}.note{padding:13px;background:#edf6f4;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}.note p{margin:10px 0}.tag{font-size:12px;color:#006955;background:#d4efe4;border-radius:18px;padding:5px 10px;font-weight:600}.warn{color:#924709;background:#ffebc6}#err{color:#a23a20}button.link{color:#03785f;border:0;background:none;padding:10px 0}hr{border:0;border-top:1px solid #e0e7e8;margin:16px 0}.row button{flex:1}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:#087861} @media(max-width:700px){.grid{grid-template-columns:1fr}main{margin:22px auto}section{padding:17px}header{gap:8px}strong{font-size:20px}}</style>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),money=n=>'₹'+n.toLocaleString('en-IN')
+async function api(path,form){
+ let r=await fetch(path,{headers:{'X-Studio':'1'},...(form?{method:'POST',body:new FormData(form)}:{})})
+ if(r.status===401&&!path.startsWith('/auth'))location.replace('/login')
+ let data=await r.json()
+ if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Please check the form and try again.')
+ return data
+}
+</script>
+<header><strong><i>◈</i> Dissolver</strong></header>
+<main style="max-width:480px"><section><div class=eyebrow>Account access</div><h1 id=title>Welcome back</h1><p id=sub>Sign in to manage your complaints.</p>
+<form id=login><label style="display:none" id=business>Business name<input name=company maxlength=80></label>
+<label>Email<input type=email name=email required autocomplete=username></label><label>Password<input id=pw type=password required minlength=8 maxlength=128 name=pw autocomplete=current-password></label>
+<button id=submit class=go>Sign in →</button></form><div role=alert id=err></div><button id=toggle class=link>Register a business</button>
+<div id=examples><hr><h2>Try the demo</h2><p>Open each view in a separate tab for the same demo store.</p><div class=row><button id=customer>Customer</button><button id=admin>Admin</button></div></div>
+<small>Customers receive login details from their store.</small></section></main>
+<script>
+let register=false
+$('toggle').onclick=()=>{
+ register=!register;$('business').style.display=register?'block':'none';$('login').elements.company.required=register
+ $('pw').autocomplete=register?'new-password':'current-password'
+ $('title').textContent=register?'Create your business':'Welcome back'
+ $('sub').textContent=register?'Set up your administrator account.':'Sign in to manage your complaints.'
+ $('submit').textContent=register?'Create admin account →':'Sign in →'
+ $('toggle').textContent=register?'Back to sign in':'Register a business'
+ $('examples').hidden=register;$('err').textContent=''
+}
+async function enter(action){
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{location.replace((await api('/auth/'+action,$('login'))).path)}catch(e){$('err').textContent=e.message;document.querySelectorAll('button').forEach(b=>b.disabled=false)}
+}
+$('login').onsubmit=e=>{e.preventDefault();enter(register?'register':'login')}
+for(let role of ['customer','admin'])$(role).onclick=()=>enter('demo-'+role)
+</script></html>

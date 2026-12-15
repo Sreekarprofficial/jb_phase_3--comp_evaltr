@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dissolver | Admin</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#172e38;font:14px/1.5 system-ui,sans-serif}button,input,select,textarea,a{font:inherit;color:inherit;border:1px solid #dde4e7;border-radius:9px;padding:10px 14px;background:white;text-decoration:none}button,a{cursor:pointer;font-weight:600}button:hover,a:hover,button.selected{border-color:#07816e;color:#00725f;background:#edf9f6}button:disabled{opacity:.5;cursor:wait}aside{position:fixed;inset:0 auto 0 0;width:225px;background:#102932;color:white;padding:26px 16px;display:flex;flex-direction:column;gap:7px}aside strong{font-size:23px;letter-spacing:-1px;padding:0 10px 22px}aside i{color:#78dfc1;font-style:normal}aside button,aside a{background:none;border:0;text-align:left;color:#bdd0d6;font-weight:500;display:flex;gap:13px;align-items:center}aside button.active,aside button:hover,aside a:hover{color:#a1f5d9;background:#21464b}svg{width:18px;height:18px;flex:none}aside footer{margin-top:auto;padding:15px 8px;border-top:1px solid #32505a;color:#c4d3d7;font-size:12px}.cap{font-size:11px;text-transform:uppercase;font-weight:700;letter-spacing:1.25px;color:#708792}aside .cap{padding:14px;color:#87a6ae}main{margin-left:225px;padding:30px 4%;max-width:1600px}.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.push{margin-left:auto}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-1.3px}h2{font-size:18px;letter-spacing:-.45px}h3{font-size:15px}p,small{color:#617783}small{font-size:12px}.primary{background:#087862;color:white;border-color:#087862}.primary:hover{background:#065545;color:white}.notice{background:#e6efef;padding:11px 16px;border-radius:10px;margin:20px 0;color:#385962;font-size:13px}.notice button{border:none;background:none;text-decoration:underline;padding:0}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}.stats button,section{padding:20px;border-radius:15px;background:white;border:1px solid #dfe6e9;text-align:left;min-width:0}.stats button{font-weight:500}.stats b{font-size:32px;display:block;margin:5px 0}.stats .row{gap:6px}.stats svg{color:#07816e}.stats button:last-child{background:#fff7e9;color:#864913;border-color:#f0daba}.stats button:last-child svg{color:inherit}.stats button:hover{border-color:#09816a}.split{display:grid;grid-template-columns:1.15fr 1fr;gap:18px;margin-bottom:20px}.ring{width:128px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none}.ring div{width:98px;height:98px;display:grid;place-content:center;text-align:center;border-radius:50%;background:white}.ring b{font-size:25px}.chart{gap:7%;margin-top:18px}.legend{flex:1;min-width:125px}.legend div{margin:9px 0;display:flex;align-items:center;gap:8px;font-size:13px}.legend i{width:9px;height:9px;border-radius:50%}.metric{margin-top:14px}.track{margin-top:6px;background:#edf1f4;height:7px;border-radius:6px;overflow:hidden}.track div{height:100%;background:#319682;border-radius:6px}.badge{display:inline-block;white-space:nowrap;color:#086856;background:#def5eb;border-radius:20px;padding:4px 10px;font-size:12px;font-weight:600}.pending{background:#fff0d6;color:#8a500c}.closed{color:#506077;background:#eaf0f5}.list{padding:0;overflow:hidden}.list>.row{padding:18px}.list input{width:215px}.list select,.list input{padding:8px 10px;font-size:13px}.case{display:grid;grid-template-columns:1fr 1.25fr 1.5fr .8fr 1.12fr 16px;gap:12px;width:100%;align-items:center;text-align:left;border:0;border-top:1px solid #e5ebee;border-radius:0;padding:16px 19px;font-weight:500;font-size:13px}.case small{display:block;margin-top:3px}.case span{min-width:0;overflow-wrap:anywhere}.labels{background:#f8fafb;font-weight:600;color:#5f7583;font-size:12px;padding-block:10px}.empty{padding:28px;text-align:center}.empty p{margin:10px 0 22px}dialog{padding:25px;border:none;margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(610px,100%);max-width:100%;color:inherit;overflow-wrap:anywhere}dialog::backdrop{background:#081e2e70}dialog h2{font-size:23px}dialog h3{margin:19px 0 5px}dialog p{margin-bottom:8px}.block{border-radius:11px;padding:15px;margin-top:14px;background:#eef5f5}.block h3{margin:0 0 5px}.block p{color:#294952}.step{padding:12px 0;border-bottom:1px solid #e4e9ec}details{margin-top:9px}summary{cursor:pointer;font-weight:600;color:#087862}.step p{margin:4px 0}.form{background:#fff6e7}.form select,.form textarea{display:block;width:100%;margin:6px 0 14px;resize:vertical}.error{color:#ac342b}.skill{display:flex;gap:18px;margin-bottom:14px}.skill p{margin-top:7px}.num{font-size:19px;font-weight:700;color:#087862}.skill small{display:block;margin-top:8px}#msg:not(:empty){padding:12px;margin:12px 0;background:#e1f2eb;border-radius:9px}#skills{margin-top:20px}[hidden]{display:none!important}
+@media(max-width:1150px){.stats{grid-template-columns:1fr 1fr}.case{grid-template-columns:1fr 1fr 1fr}.labels{display:none}.case>span:last-child{display:none}.chart{gap:12px}.list>.row{gap:7px}}
+@media(max-width:900px){aside{position:static;width:100%;flex-direction:row;overflow:auto;white-space:nowrap;align-items:center;padding:12px;gap:4px}aside footer,aside .cap,aside svg{display:none}aside strong{padding:0 6px;font-size:18px}aside button,aside a{padding:8px;font-size:13px}main{margin:0;padding:20px 4%}}
+@media(max-width:670px){.split{grid-template-columns:1fr}.stats{gap:8px}.stats button{padding:12px;font-size:13px}.stats svg{display:none}.stats b{font-size:25px}.case{grid-template-columns:1fr 1fr;gap:7px;padding:14px}.case>span:nth-child(3){grid-column:1/-1}.list input{width:100%}.list .push{margin:0}h1{font-size:26px}.row .primary{margin:0}dialog{padding:16px}aside{flex-wrap:wrap}aside strong{width:100%}.ring{width:110px}.ring div{width:85px;height:85px}.notice .push{margin:0}}
+</style>
+<aside><strong><i>◈</i> Dissolver</strong><div class=cap>Workspace</div><button id=overview>Overview</button><button id=inbox>Complaints</button><button id=approvals>Approvals <span id=count class="badge pending push"></span></button><button id=guide>Agent skills</button><a href=/studio id=studio>Agent studio</a><footer id=org>Business admin</footer><button id=logout>Sign out</button></aside>
+<main><div class=row><div><small class=cap>Business admin</small><h1 id=title>Complaint overview</h1></div><a class="primary push" href=/studio>＋ New complaint</a></div>
+<div class="notice row"><span id=mode>Loading workspace…</span><button id=swap class=push></button></div><div id=msg role=status></div>
+<details id=accounts hidden><summary>Customer accounts</summary><section><form id=add><h3>Create a customer login</h3><p>Assign orders, then share these credentials privately with the customer. Use fictional details for this demo.</p><br><div class=row><input type=email name=email required placeholder="Customer email" aria-label="Customer email"><input name=pw required minlength=8 maxlength=128 type=password autocomplete=new-password placeholder="Password · 8+ characters" aria-label="Customer password"></div><div id=keys></div><button class=primary>Create account</button><p id=response role=status></p></form></section></details><details style="margin:14px 0"><summary>Import orders · CSV</summary><section><p>Use a registered customer email or “demo” for the demo customer.</p><code style="overflow-wrap:anywhere">order_id,email,name,product,amount,date</code><form id=csv><input type=file name=file accept=".csv" required style="max-width:100%"><button class=primary>Import orders</button></form><p id=report></p></section></details><div id=dashboard><div class=stats id=stats></div><div class=split><section><h2>Resolution breakdown</h2><div class="row chart" id=chart></div></section><section><h2>Top complaint types</h2><div id=issues></div><div class="row block"><span>Refunds approved</span><b class=push id=total></b></div></section></div></div>
+<section id=table class=list><div class=row><h2 id=label>Complaints</h2><input type=search class=push id=query placeholder="Search orders or issues" aria-label="Search complaints"><select id=filter aria-label="Filter complaints"><option value=all>All complaints</option><option value=resolved>Resolved</option><option value=auto>Auto-resolved</option><option value=human>Admin-resolved</option><option value=review>Needs approval</option><option value=running>Investigating</option></select></div><div class="case labels"><span>Order / case</span><span>Customer</span><span>Issue / product</span><span>Claim</span><span>Outcome</span></div><div id=rows></div></section>
+<div id=skills hidden></div><p style="margin-top:19px"><small>Demo only · Decisions are recorded locally. No payments are sent. Demo email stays in preview.</small></p></main>
+<dialog id=panel aria-labelledby=detailTitle><div class=row><span class=cap>Complaint details</span><button class=push id=close aria-label="Close case">✕</button></div><div id=detail></div></dialog>
+<script>
+const $=i=>document.getElementById(i),esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),cash=n=>'₹'+n.toLocaleString('en-IN')
+const icon=d=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="'+d+'"/></svg>'
+const paths=['M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z','M3 4h18v13H9l-6 4zM7 9h10M7 13h6','M12 3a9 9 0 1 0 .1 0M12 7v5l3 2','M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z','M4 5h16v15H4zM8 10h8M8 15h4']
+const nav=['overview','inbox','approvals','guide']
+;[...nav,'studio'].forEach((id,i)=>$(id).insertAdjacentHTML('afterbegin',icon(paths[i])))
+const skills=[
+['Customer Interaction','Reads the customer’s words, classifies the issue and checks for urgency or a preferred remedy.','Complaint text · Local classifier · Request checks','It can flag an unclear request. It cannot confirm that damage actually occurred.'],
+['Policy Intelligence','Looks up relevant terms and checks the submitted purchase date against the order.','Merchant date · 30-day return policy · Exchange and delivery clauses','The demo uses fixed policy rules. Exceptions go to you.'],
+['Fraud Detection','Compares the claim with the amount paid, inspection result, invoice fields and earlier claims on the order.','Order lookup · Case history · PDF text extraction · Image OCR','A mismatch calls for review. A matching receipt alone cannot prove authenticity.'],
+['Resolution Strategy','Compares findings, requests follow-up checks from other agents and recommends the next step.','Agent handoffs · Review flags · Duplicate compensation check','Only the rules engine can authorize a simulated automatic refund. A flagged case waits for you.'],
+['Email Notification','Selects wording for a customer response and prepares a draft based on the recorded outcome.','Approved templates · Decision · Refund amount','Demo email stays in preview. Configured stores can send updates.']]
+$('skills').innerHTML=skills.map(([name,job,tools,limit],i)=>'<section class=skill><span class=num>0'+(i+1)+'</span><div><h2>'+name+' Agent</h2><p>'+job+'</p><div class=block>'+tools+'</div><small>'+limit+'</small></div></section>').join('')+'<p>The five agents share one local Qwen model. It chooses from permitted tools. The case log shows when fallback rules were used.</p>'
+let data=[],sample=false,page='overview',selected,loading=false,revision=0
+const type=x=>x.status==='Needs review'?'review':x.status==='Investigating'?'running':x.events.some(e=>e.agent==='Human review')?'human':'auto'
+const issue=x=>({Damage:'Damaged item',Delivery:'Delivery issue','Wrong item':'Wrong item',Return:'Return request',Unclear:'Other'})[x.events.find(e=>e.agent==='Intake')?.detail.split(' · ')[0]]||'Unclassified'
+const groups={auto:'Auto-resolved',human:'Admin-resolved',review:'Needs approval',running:'Investigating'}
+const badge=x=>'<span class="badge '+(type(x)==='review'?'pending':x.status==='Declined'?'closed':'')+'">'+esc(type(x)==='review'?'Needs approval':x.status)+'</span>'
+async function api(path,opts={}){
+ const res=await fetch(path,{...opts,headers:{'X-Studio':'1'},cache:'no-store'})
+ if(res.status===401)location.replace("/login");if(!res.ok){let j=await res.json();throw Error(typeof j.detail==='string'?j.detail:'Please check your entries.')}
+ return res.json()
+}
+function rows(){
+ const f=$('filter').value,q=$('query').value.trim().toLowerCase()
+ let n=0
+ $('rows').innerHTML=data.map((x,i)=>{
+ if(!(f==='all'||type(x)===f||f==='resolved'&&['auto','human'].includes(type(x))))return ''
+ if(![x.key,x.id,x.order.name,x.order.item,x.message,issue(x),x.reason,x.status].join(' ').toLowerCase().includes(q))return ''
+ n++
+ return '<button class=case data-index="'+i+'"><span>'+esc(x.key)+'<small>#'+x.id.slice(0,7)+'</small></span><span>'+esc(x.order.name)+'</span><span>'+issue(x)+'<small>'+esc(x.order.item)+'</small></span><span>'+cash(x.amount)+'</span><span>'+badge(x)+'</span><span>›</span></button>'
+ }).join('')||'<div class=empty>'+(data.length?'No matching complaints.':'<p>Your workspace has no complaints yet.</p><a href=/studio>Run an investigation →</a>')+'</div>'
+ $('label').textContent=(f==='review'?'Approval queue':'Complaints')+' ('+n+')'
+}
+function render(){
+ let counts={auto:0,human:0,review:0,running:0},issues={},n=data.length
+ for(let x of data){counts[type(x)]++;issues[issue(x)]=(issues[issue(x)]||0)+1}
+ const {auto,human,review,running}=counts,done=auto+human
+ $('total').textContent=cash(data.reduce((s,x)=>s+x.refund,0))
+ $('count').textContent=review
+ $('mode').textContent=sample?'Sample inbox · Three recorded demo complaints. Decisions here stay separate.':'My workspace · All business complaints'
+ $('swap').textContent=sample?'View my workspace':'Try sample inbox'
+ $('stats').innerHTML=[['All complaints',n,running+' investigating','all',1],['Resolved',done,human+' by admin','resolved',4],['Auto-resolved',auto,'No admin action','auto',3],['Needs approval',review,'Open queue →','review',2]].map(([title,v,sub,f,i])=>'<button data-filter="'+f+'"><div class=row>'+icon(paths[i])+title+'</div><b>'+v+'</b><small>'+sub+'</small></button>').join('')
+ let start=0,parts=[],legend='',colors=['#11836c','#5985b4','#efa740','#b1bfc7']
+ Object.entries(counts).forEach(([k,v],i)=>{let end=start+100*v/(n||1);parts.push(colors[i]+' '+start+'% '+end+'%');start=end;legend+='<div><i style="background:'+colors[i]+'"></i>'+groups[k]+'<b class=push>'+v+'</b></div>'})
+ $('chart').innerHTML='<div class=ring style="background:'+(n?'conic-gradient('+parts.join(',')+')':'#e9eef0')+'"><div><b>'+(n?Math.round(done*100/n)+'%':'—')+'</b><small>Resolved</small></div></div><div class=legend>'+legend+'</div>'
+ $('issues').innerHTML=Object.entries(issues).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,v])=>'<div class=metric><div class=row>'+k+'<b class=push>'+v+'</b></div><div class=track><div style="width:'+100*v/n+'%"></div></div></div>').join('')||'<p class=empty>No data yet.</p>'
+ rows()
+}
+function navigate(id,f='all'){
+ page=id;nav.forEach(k=>$(k).classList.toggle('active',id===k))
+ $('title').textContent=['Complaint overview','All complaints','Admin approvals','Agent skills'][nav.indexOf(id)]
+ $('dashboard').hidden=id!=='overview';$('skills').hidden=id!=='guide';$('table').hidden=id==='guide'
+ $('filter').value=id==='approvals'?'review':f;$('filter').hidden=id==='approvals';$('query').value='';$('msg').textContent='';rows()
+}
+async function load(first=false){
+ if(loading)return
+ loading=true;const version=revision
+ try{
+ if(!sample){const result=await api('/workspace');if(version!==revision)return;data=result.cases;if(first&&!data.length&&!location.search.includes('mine')&&localStorage.adminMode!=='mine')sample=true}
+ if(sample)data=await api('/examples',{method:'POST'})
+ render()
+ }catch(e){$('msg').textContent=e.message}finally{loading=false}
+}
+$('swap').onclick=()=>{if(loading)return;sample=!sample;localStorage.adminMode=sample?'sample':'mine';history.replaceState(null,'','/admin');navigate('overview');load()}
+nav.forEach(id=>$(id).onclick=()=>navigate(id))
+$('stats').onclick=e=>{const f=e.target.closest('button')?.dataset.filter;if(f)navigate(f==='review'?'approvals':'inbox',f)}
+$('query').oninput=rows;$('filter').onchange=rows
+$('rows').onclick=e=>{let b=e.target.closest('button');if(b)openCase(data[b.dataset.index])}
+$('close').onclick=()=>$('panel').close()
+function openCase(x){
+ selected=x
+ const draft=x.events.filter(e=>e.agent==='Communication').at(-1)
+ const blocked=x.amount!==x.order.amount||data.some(y=>y.key===x.key&&['Replacement','Store credit','Refund approved'].includes(y.status))
+ $('detail').innerHTML='<h2 id=detailTitle>'+issue(x)+' · '+esc(x.key)+'</h2><p>'+esc(x.order.name)+' · '+esc(x.order.item)+' · '+cash(x.amount)+'</p><small>Case #'+x.id.slice(0,7)+' · '+new Date(x.created).toLocaleString()+'</small><div class=block><h3>Customer complaint</h3><p>“'+esc(x.message)+'”</p>Paid '+cash(x.order.amount)+' · Merchant inspection · '+esc(x.order.finding)+'</div><div class=block>'+badge(x)+'　'+groups[type(x)]+'<h3>'+(type(x)==='review'?'Why this needs you':'Decision and reason')+'</h3><p>'+esc(x.reason||'Investigation in progress')+'</p>Cash refund · '+cash(x.refund)+(type(x)==='review'?'<br><button style="margin-top:10px" id=jump>Go to decision ↓</button>':'')+'</div>'+
+ '<h3>How the agents handled it</h3>'+x.events.filter(e=>e.agent!=='Communication').map(e=>'<div class=step><b>'+esc(e.agent)+'</b><p>'+esc(e.detail)+'</p></div>').join('')+
+ '<details><summary>Agent tools and handoffs ('+(x.trace||[]).length+')</summary>'+(x.trace||[]).map(t=>'<div class=step><small>'+esc(t.source?t.source+' → ':'')+esc(t.agent)+' · '+esc(t.mode)+'</small><p>'+esc(t.tool)+' — '+esc(t.result)+'</p></div>').join('')+'</details>'+
+ (type(x)==='review'?'<form class="block form" id=decision><h3>Admin decision</h3>'+(blocked?'<p>Compensation blocked. The amount differs from the order or a remedy already exists.</p>':'')+'<label>Outcome<select name=action required><option value="">Choose an outcome</option>'+(blocked?'':'<option value="Refund approved">Approve refund · '+cash(x.order.amount)+'</option><option>Replacement</option><option>Store credit</option>')+'<option value="Declined">Decline claim</option></select></label><label>Reason for the customer<textarea name=note rows=3 minlength=5 maxlength=300 required></textarea></label><p id=problem role=alert class=error></p><button class=primary>Record decision</button></form>':'')+
+ (draft?'<div class=block><h3>Customer email · Preview</h3><p>'+esc(draft.detail)+'</p></div>':'')
+ if($('decision')){$('decision').onsubmit=decide;$('jump').onclick=()=>$('decision').scrollIntoView({block:'center'})}
+ if(!$('panel').open)$('panel').showModal()
+ $('panel').scrollTop=0
+}
+async function decide(e){
+ e.preventDefault();let form=e.target;form.querySelector('button').disabled=true;$('close').disabled=true;$('panel').oncancel=e=>e.preventDefault()
+ try{
+ let x=await api('/review/'+selected.id+'?sample='+sample,{method:'POST',body:new FormData(form)})
+ revision++;data=data.map(y=>y.id===x.id?x:y);render();openCase(x);$('msg').textContent=x.key+' · '+x.status+' recorded. Customer draft updated.'
+ }catch(err){$('problem').textContent=err.message;form.querySelector('button').disabled=false}finally{$('close').disabled=false;$('panel').oncancel=null}
+}
+async function account(){
+ const a=await api('/account')
+ $('org').textContent=a.company+' · Admin'
+ $('accounts').hidden=a.demo
+ $('keys').innerHTML=Object.entries(a.available).map(([k,v])=>'<p><label><input type=checkbox name=keys value="'+k+'"> '+k+' · '+esc(v)+'</label></p>').join('')||'<p>All demo orders have been assigned.</p>'
+}
+$('add').onsubmit=async e=>{e.preventDefault();try{await api('/customers',{method:'POST',body:new FormData(e.target)});e.target.reset();$('response').textContent='Customer account created.';await account()}catch(err){$('response').textContent=err.message}}
+$('csv').onsubmit=async e=>{e.preventDefault();try{$('report').textContent=(await api('/import',{method:'POST',body:new FormData(e.target)})).count+' orders imported. Refresh the customer page.'}catch(err){$('report').textContent=err.message}}
+account();navigate('overview');load(true)
+setInterval(()=>{if(!sample&&!document.hidden&&!$('panel').open)load()},15000)
+</script><script>
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.getElementById('logout').onclick=async()=>{const r=await fetch('/auth/logout-admin',{method:'POST',headers:{'X-Studio':'1'}});if(r.ok)location.replace('/login')}
+</script></html>

@@ -1,3 +1,11 @@
-node_modules/
-dist/
-.DS_Store
+.env
+.env.*
+*.sqlite*
+*.db*
+*.gguf*
+*.pyc
+__pycache__/
+.pytest_cache/
+.venv/
+uploads/
+receipt.png

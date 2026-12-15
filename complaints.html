@@ -1,0 +1,78 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dissolver</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f7;color:#16313b;font:15px/1.5 system-ui,sans-serif}header,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102932;color:white;padding:16px 6%}strong{font-size:23px;letter-spacing:-1px}i{color:#77e3bf;font-style:normal}main{max-width:970px;margin:48px auto;padding:0 18px}h1{letter-spacing:-1.3px;font-size:34px;margin:0}p{margin:5px 0 18px;color:#59707c}h2{font-size:19px;margin:0 0 12px}section{border-radius:18px;padding:24px;background:white;border:1px solid #dce6ea;min-width:0}label{display:block;font-size:13px;font-weight:600;margin-top:14px}input,select,textarea,button{font:inherit;color:inherit;background:white;padding:12px;border:1px solid #d8e1e4;border-radius:9px}input,select,textarea{font-size:15px;font-weight:400;width:100%;margin-top:5px;resize:vertical}button{font-weight:600;cursor:pointer}button:hover{border-color:#07967c}button:disabled{opacity:.6}button.go{background:#067963;color:white;border:0;margin:16px 0 6px;width:100%}small{color:#667982}header button{background:none;border-color:#52747c;margin-left:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-top:24px}.note{padding:13px;background:#edf6f4;border-radius:12px;margin-top:12px;overflow-wrap:anywhere}.note p{margin:10px 0}.tag{font-size:12px;color:#006955;background:#d4efe4;border-radius:18px;padding:5px 10px;font-weight:600}.warn{color:#924709;background:#ffebc6}#err{color:#a23a20}button.link{color:#03785f;border:0;background:none;padding:10px 0}hr{border:0;border-top:1px solid #e0e7e8;margin:16px 0}.row button{flex:1}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.5px;font-weight:700;color:#087861} @media(max-width:700px){.grid{grid-template-columns:1fr}main{margin:22px auto}section{padding:17px}header{gap:8px}strong{font-size:20px}}</style>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),money=n=>'₹'+n.toLocaleString('en-IN')
+async function api(path,form){
+ let r=await fetch(path,{headers:{'X-Studio':'1'},...(form?{method:'POST',body:new FormData(form)}:{})})
+ if([401,403].includes(r.status)&&!path.startsWith('/auth'))location.replace('/customer-login')
+ let data=await r.json()
+ if(!r.ok)throw Error(typeof data.detail==='string'?data.detail:'Please check the form and try again.')
+ return data
+}
+</script>
+<header><strong><i>◈</i> Dissolver</strong><span style="color:#9de6cf">Complaints</span><button id=logout>Sign out</button></header>
+<main><div id=store class=eyebrow></div><h1>Complaints</h1><p>Tell us what happened and track your store’s reply here.</p>
+<div class=grid><section><div id=receipt hidden role=status tabindex=-1><span class=tag>✓ Registered</span><h2 style="margin-top:14px">We’ve received your complaint</h2><p id=confirmation></p><div class=note id=mailinfo></div><p style="margin-top:14px">Follow the status in My complaints. You can close this page while we check your order.</p><button type=button id=another>Submit another complaint</button></div><h2 id=newtitle>New complaint</h2><form id=form>
+<label>Email for updates<input id=contact name=contact type=email required maxlength=150 autocomplete=email placeholder="you@example.com"></label><small id=delivery></small><label>Your order<select name=key id=order required></select></label><div class=note id=info></div>
+<button class=link type=button onclick="$('order').value='_missing';info()">Can't find your order?</button>
+<fieldset hidden disabled id=manual style="border:0;padding:0;margin:0"><label>Order ID or receipt number<input name=manual required maxlength=48 placeholder="ORD-78945"></label><label>Product<input name=product required maxlength=100></label><label>Purchase date<input type=date name=when required></label><label>Amount paid (₹)<input type=number name=paid min=1 required></label><small>We’ll register your complaint and ask the store to verify this purchase.</small></fieldset>
+<label>Preferred resolution<select name=remedy><option value="">Let the store suggest</option><option>Refund</option><option>Replacement</option><option>Repair</option><option>Store credit</option></select></label><label>What went wrong?<textarea name=message rows=5 required minlength=5 maxlength=1600 placeholder="Describe the issue and how you’d like us to help."></textarea></label>
+<label>Invoice (optional)<input name=invoice type=file accept=".pdf,.png,.jpg,.jpeg"></label><small>PDF, JPG or PNG up to 3 MB. Include the order number and total. You can submit without an invoice.</small><div role=status id=check></div><button type=button class=link hidden id=clearfile>Remove file</button>
+<button class=go id=send>Submit complaint →</button></form><div id=err role=alert></div><div id=feedback role=status></div></section>
+<section><h2>My complaints</h2><div id=cases></div></section></div><p style="margin-top:20px"><small>Demo store · Use fictional information only. No payments are issued.</small></p></main>
+<script>
+let orders={},rev=0,outgoing=false,ticket=0,parsed=null
+const upload=$('form').elements.invoice
+function resetProof(){
+ ticket++;parsed=null;upload.value='';$('clearfile').hidden=true;$('check').textContent='';$('send').disabled=false
+}
+function report(){
+ if(!parsed)return
+ const key=$('order').value,o=orders[key]
+ const matches=parsed.order===(o?key:$('form').elements.manual.value.trim().toUpperCase()) && parsed.amount===(o?o.amount:Number($('form').elements.paid.value))
+ $('check').textContent='Invoice read · '+parsed.order+' · '+money(parsed.amount)+(matches?' · Order and total match.':' · Details differ. The store will review your claim.')
+ $('check').className=matches?'note':'note warn'
+}
+$('clearfile').onclick=resetProof
+upload.onchange=async()=>{
+ const file=upload.files[0];if(!file)return resetProof()
+ const id=++ticket;parsed=null;$('clearfile').hidden=false;$('send').disabled=true;$('check').className='note';$('check').textContent='Reading invoice…'
+ try{
+ if(file.size>3000000)throw Error('Choose a file up to 3 MB.')
+ const fd=new FormData();fd.append('invoice',file)
+ const res=await fetch('/invoice-check',{method:'POST',headers:{'X-Studio':'1'},body:fd})
+ const value=await res.json();if(id!==ticket)return
+ if(!res.ok)throw Error(value.detail||'Could not read the invoice.')
+ parsed=value;report();$('send').disabled=false
+ }catch(e){if(id===ticket){$('check').className='note warn';$('check').textContent=e.message+' Replace or remove this file to continue.'}}
+}
+$('manual').oninput=report
+function receipt(on){
+ $('receipt').hidden=!on;$('newtitle').hidden=on;$('form').hidden=on
+ if(on)$('receipt').focus()
+}
+$('another').onclick=()=>{receipt(false);$('order').focus()}
+
+function info(){report();const manual=$('order').value.startsWith('_');$('manual').hidden=!manual;$('manual').disabled=!manual;$('info').hidden=manual;const o=orders[$('order').value];$('info').textContent=o?o.item+' · '+money(o.amount)+' · '+o.date:'No orders assigned yet.'}
+async function refresh(first=false){
+ const v=++rev
+ try{
+ const d=await api('/my-complaints');if(v!==rev)return
+ if(first){outgoing=d.outgoing;$('contact').defaultValue=d.email;$('contact').readOnly=!!d.email;$('delivery').textContent=outgoing?'We’ll send updates to your registered email.':'Preview mode · Email updates appear here. Nothing will be sent.';orders=d.orders;$('store').textContent=d.company;$('order').innerHTML=Object.entries(orders).map(([k,o])=>'<option value="'+k+'">'+k+' · '+esc(o.item)+'</option>').join('')+'<option value="_missing">My order is not listed</option><option value="_store">Physical store purchase</option>';info()}
+ if($('cases').dataset.last===JSON.stringify(d.cases))return
+ $('cases').dataset.last=JSON.stringify(d.cases)
+ $('cases').innerHTML=d.cases.map(x=>'<div class=note><div class=row><b>'+esc(x.key)+'</b><span class="tag '+(['Processing','Under review'].includes(x.status)?'warn':'')+'">'+esc(x.status)+'</span></div><p>'+esc(x.message)+'</p><small>#'+x.id.slice(0,7)+' · '+new Date(x.created).toLocaleString()+'</small>'+(x.reply?'<hr><b>Store reply</b><p>'+esc(x.reply)+'</p>'+(x.refund?money(x.refund)+' approved':''):'')+(x.mail||[]).map(m=>'<details style="margin-top:10px"><summary style="cursor:pointer;font-size:13px">'+esc(m.subject)+' · '+esc(m.status)+'</summary><p style="white-space:pre-line">'+esc(m.body)+'</p></details>').join('')+'</div>').join('')||'<p>No complaints submitted yet.</p>'
+ }catch(e){$('err').textContent=e.message}
+}
+$('order').onchange=info
+$('form').onsubmit=async e=>{
+ e.preventDefault();$('send').disabled=true;$('feedback').textContent='';$('err').textContent=''
+ try{let x=await api('/my-complaints',e.target);$('confirmation').textContent='Complaint #'+x.id.slice(0,7)+' for '+x.key+' is registered and being validated.'
+ $('mailinfo').textContent=outgoing?'Email updates requested for '+$('contact').value+'. Check delivery status under My complaints.':'Email preview for '+$('contact').value+'. Open the messages under My complaints. No external email was sent.'
+ e.target.reset();resetProof();info();receipt(true);await refresh()}catch(e){$('err').textContent=e.message}finally{$('send').disabled=false}
+}
+refresh(true);setInterval(()=>{if(!document.hidden)refresh()},5000)
+</script><script>
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.getElementById('logout').onclick=async()=>{const r=await fetch('/auth/logout-customer',{method:'POST',headers:{'X-Studio':'1'}});if(r.ok)location.replace('/customer-login')}
+</script></html>

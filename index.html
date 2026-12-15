@@ -1,61 +1,114 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#e9f6ef" />
-    <meta name="description" content="Undo the Spread — a little town, full of stories." />
-    <title>Undo the Spread</title>
-  </head>
-  <body>
-    <main id="app" class="intro-open" aria-label="Undo the Spread game scene">
-      <div id="game"></div>
-      <div class="game-label" aria-hidden="true">
-        <span class="eyebrow">A LITTLE TOWN, FULL OF STORIES</span>
-        <h1>Undo <span>the</span> Spread</h1>
-      </div>
-      <div class="corner-note" aria-hidden="true"><span class="note-dot"></span> A town in a moment</div>
-      <section class="intro-screen" id="intro-screen" aria-labelledby="intro-title">
-        <div class="intro-card">
-          <div class="intro-hero">
-            <p class="intro-eyebrow">A FICTIONAL TOWN SIMULATION</p>
-            <h2 id="intro-title">UNDO THE SPREAD</h2>
-            <p class="intro-subtitle">A little town. A thousand stories. One chance to stop the spread.</p>
-            <span class="town-stamp" aria-hidden="true"><span>✦</span> MAPLE TOWN <span>✦</span></span>
-          </div>
-          <div class="intro-content">
-            <div class="intro-copy-grid">
-              <article class="intro-copy idea-copy">
-                <h3>THE IDEA</h3>
-                <p>Information travels faster than we think. A message gets forwarded, someone trusts it, and soon an entire community reacts to something that may not even be true.</p>
-              </article>
-              <article class="intro-copy why-copy">
-                <h3>WHY THIS MATTERS</h3>
-                <p>In real life, misinformation spreads through family WhatsApp groups, neighbourhood networks and social media. Even when the original claim is corrected, the correction may not reach everyone who saw the original message.</p>
-              </article>
-              <article class="intro-copy role-copy">
-                <h3>YOUR ROLE</h3>
-                <p>You are responsible for helping this town navigate three misinformation outbreaks. Investigate claims, identify reliable sources, choose how to communicate corrections and prevent rumours from spreading further.</p>
-              </article>
-              <article class="intro-copy how-copy">
-                <h3>HOW TO PLAY</h3>
-                <ul>
-                  <li>Observe how rumours spread.</li>
-                  <li>Spend your limited Action Points wisely.</li>
-                  <li>Investigate evidence before making decisions.</li>
-                  <li>Choose correction methods based on whom you are communicating with.</li>
-                  <li>Try to restore trust before misinformation takes over.</li>
-                </ul>
-              </article>
-            </div>
-            <div class="intro-footer">
-              <span>Three rounds · One shared town · Every choice matters</span>
-              <button id="start-game" type="button">START GAME <span aria-hidden="true">→</span></button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script type="module" src="/src/main.js"></script>
-  </body>
-</html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Dissolver • Agent studio</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f6;color:#182b37;font:14px/1.5 system-ui,sans-serif}header,.row,nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{background:#102735;color:white;padding:17px 5%;gap:28px}strong{letter-spacing:-1px;font-size:22px}strong i{color:#73e5c7;font-style:normal}button,select,input,textarea{font:inherit;border:1px solid #dae1e5;padding:11px;border-radius:9px;color:inherit;background:white}button{cursor:pointer;font-weight:600}button:hover{border-color:#009778;color:#008267}button:disabled{opacity:.55;cursor:wait}nav button{color:#b8c8d0;background:none;border:none;padding:8px}nav .active{color:#81ebcf}small,label{font-size:12px;color:#607480}main{max-width:1300px;margin:auto;padding:34px 4%}.push{margin-left:auto}h1{font-size:clamp(27px,4vw,38px);margin:0;letter-spacing:-1.6px}h2{font-size:18px;letter-spacing:-.5px;margin:0 0 12px}p{margin:4px 0 16px;color:#617481}section,article{border-radius:17px;padding:23px;background:white;border:1px solid #dfe6e9;min-width:0}article{background:#153947;color:white;border:0;position:relative;overflow:hidden}article:after{content:"";position:absolute;width:250px;height:250px;border-radius:50%;top:-80px;right:-65px;background:repeating-radial-gradient(circle,transparent 0 8px,#6bdebd40 9px 10px);pointer-events:none}article>*{position:relative;z-index:1}article p{color:#d5e8e8;max-width:80%;margin-bottom:0}article h2{font-size:25px;margin:5px 0}article small,header small{color:#96e6d3}.grid{display:grid;grid-template-columns: .86fr 1.25fr;gap:20px;margin-top:22px;align-items:start}.stack{display:grid;gap:16px;min-width:0}.caps{font:600 11px monospace;letter-spacing:1.3px;text-transform:uppercase}label{display:block;font-weight:600;margin-top:14px}input,textarea,select{width:100%;margin-top:5px;min-width:0;font-size:14px;font-weight:400;color:#243f4b}.row label{flex:1;min-width:120px}.go{background:#007963;color:white;border:0;width:100%;margin-top:18px;padding:14px}.go:hover{background:#005c50;color:white}.pill{background:#e2f6ee;color:#00715b;border-radius:20px;padding:5px 11px;font-size:12px;font-weight:600}.warm{background:#fff1da;color:#925306}.step{display:flex;gap:14px;align-items:start;padding:11px 0;border-top:1px solid #ecf0f1}.dot{display:grid;place-items:center;flex:none;border-radius:11px;width:35px;height:35px;background:#dff5ee;color:#067658;font-weight:bold}.off{background:#f1f4f6;color:#697e88}.step small{display:block;overflow-wrap:anywhere}.step div:nth-child(2){flex:1}time{font:11px monospace;color:#677f89}.note{background:#f2f7f7;border-radius:10px;padding:14px;margin-top:13px;overflow-wrap:anywhere}.case{display:flex;gap:12px;width:100%;margin:9px 0;align-items:center;text-align:left;flex-wrap:wrap}#error{color:#903313;background:#fff0db;position:sticky;top:5px;z-index:5;padding:10px;border-radius:9px}#error:empty,[hidden]{display:none!important}#counts{margin:15px 0}summary{cursor:pointer}textarea{resize:vertical}a{color:#007963}button:focus-visible,input:focus,textarea:focus,select:focus{outline:2px solid #00a889} @media(max-width:790px){.grid{grid-template-columns:1fr}header{gap:8px}header small{display:none}section,article{padding:16px}main{padding:19px 4%}.step{gap:9px}time{font-size:10px}nav{gap:4px}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:5px 18px;padding:11px;font-size:13px;overflow-wrap:anywhere;border-bottom:1px solid #e5eaef}.pair b{grid-column:1/-1;font-size:11px;text-transform:uppercase;color:#4e6772}.changed{background:#e4f7ef}#compare{margin:18px 0}#compare summary{font-weight:650;color:#007963}.agent{border-top:1px solid #e2e9eb;display:flex;gap:11px;align-items:center;padding:10px 0}.agent div:nth-child(2){flex:1}.agent small{display:block}.agent b{font-size:13px}.agent .pill{font-size:11px}#trace details{padding:9px 0;border-bottom:1px solid #e2e9eb}#trace summary{font-size:13px;color:#006a59;font-weight:600}#trace p{font-size:13px;margin:7px 0}#trace{max-height:340px;overflow:auto}#trace h3{font-size:12px;color:#657883;letter-spacing:1px;text-transform:uppercase} @media(max-width:790px){header #model{display:block}header small.push{display:block;margin:0;font-size:10px}.agent .pill{padding:4px}} </style>
+<header><strong><i>◈</i> Dissolver</strong><nav><a style="color:white;text-decoration:none" href="/admin?mine=1">← Dashboard</a><button id=newcase class=active>Investigation</button><button id=historyBtn>Casebook</button></nav><small class="push caps">● <span id=model>Checking model…</span></small><button id=logout style="color:#142e37">Sign out</button></header>
+<main><div id=error role=alert></div>
+<div class=row><div><h1 id=heading>Agent studio</h1><p>Check a claim, inspect the evidence and trace every decision.</p></div><button id=queue class=push>Review queue</button></div>
+<div id=book hidden><section><div id=counts class=row></div><div class=row><button id=all>All cases</button><button id=only>Needs review</button></div><details id=compare hidden><summary>Compare two investigations</summary><small>Differences are highlighted in green.</small><div class=row><label>First case<select id=one></select></label><label>Second case<select id=two></select></label></div><div id=diff></div></details><div id=cases></div></section></div>
+<div id=studio class=grid><section id=left><div class=row><h2>New complaint</h2><span class="pill push">Sample orders</span></div>
+<form id=claim><label>Merchant order<select name=key id=order></select></label>
+<div id=customer class=note></div>
+<div class=row><label>Claim amount (₹)<input type=number min=1 required name=amount id=amount></label><label>Purchase date<input type=date required name=purchased id=purchased></label></div>
+<label>Customer message<textarea rows=4 required minlength=5 maxlength=1600 name=message id=message></textarea></label>
+<label>Invoice · Optional<input name=invoice type=file accept=".pdf,.jpg,.jpeg,.png"></label><small>PDF, JPG or PNG up to 3 MB. Use fictional data only. Include the order ID and a line marked “Total INR”.</small>
+<button class=go id=run>Run five agents　→</button></form>
+<div id=details hidden></div>
+</section>
+<div class=stack><article aria-live=polite id=result></article>
+<section><div class=row><h2>Agent activity</h2><small id=live class="push caps"></small></div><div id=roster></div><div id=trace></div></section>
+<section><div class=row><h2>Investigation trail</h2><small id=progress class="push caps"></small></div><div id=steps></div><div id=mail></div></section>
+<section id=desk hidden><h2>Human review</h2><form id=review><select name=action aria-label=Decision><option>Declined</option><option>Refund approved</option><option>Replacement</option><option>Store credit</option></select><label>Reason shared with the customer<textarea required minlength=5 maxlength=300 name=note></textarea></label><button class=go>Record decision</button></form></section>
+</div></div><p style="margin-top:24px"><small>Business workspace · Synthetic merchant records · Local tools + policy safeguards · No emails sent or funds moved</small></p></main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),money=n=>'₹'+n.toLocaleString('en-IN')
+let data,current,busy=false
+const stages=['Intake','Policy','Evidence','Risk','Challenge','Resolution','Communication'],tips=['Classify the issue and urgency','Check the 30-day return window','Compare invoice fields with the order','Check for earlier claims and unusual amounts','Find conflicting findings','Apply the decision rules','Prepare the customer draft']
+async function api(url,form){
+ $('error').textContent=''
+ let r=await fetch(url,{headers:{'X-Studio':'1'},...(form?{method:'POST',body:new FormData(form)}:{})})
+ if(!r.ok){let a=await r.json();throw Error(typeof a.detail==='string'?a.detail:'Check all fields and try again.')}
+ return r
+}
+function fail(e){$('error').textContent=e.message}
+async function sync(){data=await (await api('/workspace')).json();$('model').textContent=data.model?'Local Qwen · Demo':'Rules fallback · Demo';$('queue').textContent='Review queue  ·  '+data.cases.filter(x=>x.status==='Needs review').length}
+function change(){
+ let o=data.orders[$('order').value]
+ $('amount').value=o.amount;$('purchased').value=o.date;$('customer').textContent=o.name+'  ·  '+o.item
+ $('message').value=({Delivery:'Tracking says delivered but I never received my package.',Pending:'The speaker arrived broken. Could you replace it?','Wrong item':'I received the wrong size and colour. Please help.'})[o.finding]||'My '+o.item.toLowerCase()+' arrived damaged. It is broken and I would like a refund.'
+}
+function draw(x){
+ current=x
+ const roles=['Customer Interaction','Policy Intelligence','Fraud Detection','Resolution Strategy','Email Notification']
+ const tasks=['Understand the issue and requested remedy','Find applicable return and exchange terms','Inspect evidence and check case history','Challenge findings and delegate follow-ups','Choose a response and prepare a draft']
+ const trace=x?.trace||[]
+ $('live').textContent=trace.length?(trace.some(t=>t.mode==='Rules fallback')?'Fallback':trace.length+' actions · Local LLM'):'5 agents'
+ if(trace.some(t=>t.mode==='Rules fallback'))$('model').textContent='Rules fallback · Demo'
+ $('roster').innerHTML=roles.map((name,i)=>{
+ const calls=trace.filter(t=>t.agent===name),last=calls.at(-1)
+ return '<div class=agent><div class="dot '+(last?'':'off')+'">0'+(i+1)+'</div><div><b>'+name+' Agent</b><small>'+esc(last?.tool||tasks[i])+'</small></div><span class="pill '+(last?'':'off')+'">'+(last?calls.length+' × '+esc(last.mode):'Ready')+'</span></div>'
+ }).join('')
+ $('trace').innerHTML=trace.length?'<h3>Tool calls & handoffs</h3>'+trace.map((t,i)=>'<details '+(i===trace.length-1?'open':'')+'><summary>'+esc((t.source?t.source+' → ':'')+t.agent)+'</summary><p>'+esc(t.tool)+' · '+esc(t.result)+'</p><small>'+esc(t.mode)+' · '+t.ms+' ms · Options: '+esc(t.options.join(' / '))+'</small></details>').join(''):''
+
+ let ev=x?.events||[],done=x&&x.status!=='Investigating'
+ $('result').innerHTML='<small class=caps>'+(x?esc(x.key)+' / '+(done?'Outcome':'Live'):'Decision engine')+'</small><h2>'+esc(x?.status||'Ready to investigate')+'</h2><p>'+esc(x?.reason||(x?'Processing the complaint…':'Try the headphones for an approved refund. Change the amount by ₹1 to see what triggers review.'))+'</p>'+(done?'<br><b>Cash refund　'+money(x.refund)+'</b>':'')
+ if(x?.recommendation)$('result').innerHTML+='<p>Agent recommendation · '+esc(x.recommendation)+'</p>'
+ $('desk').hidden=x?.status!=='Needs review'
+ $('progress').textContent=done?(x.ms??'—')+' ms · UTC':ev.length+' checks'
+ $('steps').innerHTML=(x?ev.map(e=>e.agent):stages).map((name,i)=>'<div class=step><div class="dot '+(ev[i]?'':'off')+'">'+(ev[i]?'✓':i+1)+'</div><div><b>'+esc(name)+'</b><small>'+esc(ev[i]?(name==='Communication'?'Draft prepared':ev[i].detail):tips[i])+'</small></div><time>'+(ev[i]?.time.slice(11,23)||'')+'</time></div>').join('')
+ $('mail').innerHTML=done?'<div class=note><b>Customer email · Preview</b><br>'+esc(ev.filter(e=>e.agent==='Communication').at(-1)?.detail||'Pending review')+'</div><br><button id=export>Download audit log ↓</button>':''
+ if(done)$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));a.download=x.id+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),500)}
+}
+function mode(b){$('book').hidden=!b;$('studio').hidden=b;$('heading').textContent=b?'Casebook':'Agent studio';$('historyBtn').classList.toggle('active',b);$('newcase').classList.toggle('active',!b);$('error').textContent='';window.scrollTo(0,0)}
+function show(x){
+ mode(false);$('claim').hidden=!!x;$('details').hidden=!x;$('left').querySelector('h2').textContent=x?'Case details':'New complaint'
+ $('review').reset()
+ if(x){$('details').innerHTML='<b>'+esc(x.key+' · '+x.order.item)+'</b><p>'+esc(x.order.name+' · '+x.purchased+' · '+money(x.amount))+'</p><div class=note>'+esc(x.message)+'</div><br><small>Case '+x.id.slice(0,10)+' · '+x.created.slice(0,10)+'</small><button class=go id=again>New investigation</button>';$('again').onclick=()=>show(null)}
+ draw(x)
+}
+async function list(only){
+ if(busy)return
+ try{await sync();mode(true);compare();let rows=data.cases,n=rows.filter(x=>x.status==='Needs review').length
+ $('counts').textContent=rows.length+' cases　 /　 '+n+' need review　 /　 '+money(rows.reduce((s,x)=>s+x.refund,0))+' approved refunds'
+ $('cases').innerHTML=rows.map((x,i)=>only&&x.status!=='Needs review'?'':'<button class=case data-i='+i+'>'+esc(x.key+' · '+x.order.item)+'<small>'+esc(x.order.name)+'</small><span class="push pill '+(x.status==='Needs review'?'warm':'')+'">'+esc(x.status)+'</span>'+money(x.refund)+'</button>').join('')||'<p class=note>No cases here yet.</p>'
+ document.querySelectorAll('.case').forEach(b=>b.onclick=()=>show(rows[b.dataset.i]))
+ }catch(e){fail(e)}
+}
+$('newcase').onclick=()=>{if(!busy){show(null);change()}}
+$('historyBtn').onclick=$('all').onclick=()=>list(false)
+$('queue').onclick=$('only').onclick=()=>list(true)
+$('order').onchange=change
+$('claim').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ busy=true;$('run').disabled=true;$('run').textContent='Investigating…';$('claim').inert=true;if(innerWidth<790)$('result').scrollIntoView()
+ try{
+ let r=await api('/run',e.target),reader=r.body.pipeThrough(new TextDecoderStream()).getReader(),buf=''
+ while(true){let {value,done}=await reader.read();if(done)break;buf+=value;let lines=buf.split('\n');buf=lines.pop();for(let l of lines)draw(JSON.parse(l))}
+ show(current);$('claim').reset();change();await sync()
+ }catch(err){fail(err)}finally{busy=false;$('run').disabled=false;$('run').textContent='Run five agents →';$('claim').inert=false}
+}
+$('review').onsubmit=async e=>{e.preventDefault();if(busy)return;busy=true;try{show(await (await api('/review/'+current.id,e.target)).json());await sync()}catch(err){fail(err)}finally{busy=false}}
+draw(null)
+sync().then(()=>{$('order').innerHTML=Object.entries(data.orders).map(([k,v])=>'<option value='+k+'>'+k+' · '+esc(v.item)+'</option>').join('');change()}).catch(fail)
+function compare(){
+ const rows=data.cases
+ $('compare').hidden=rows.length<2
+ if(rows.length<2)return
+ const options=rows.map((x,i)=>'<option value="'+i+'">'+esc(x.key+' · '+x.status+' · '+x.id.slice(0,5))+'</option>').join('')
+ for(let id of ['one','two']){$(id).innerHTML=options;$(id).onchange=diff}
+ $('two').value='1'
+ diff()
+}
+function diff(){
+ const a=data.cases[$('one').value],b=data.cases[$('two').value]
+ const fields=x=>[x.message,money(x.amount),x.purchased,(x.trace||[]).map(t=>t.tool).join(' → '),...stages.slice(0,5).map(s=>x.events.find(e=>e.agent===s)?.detail||'—'),x.reason,x.status,money(x.refund)]
+ const left=fields(a),right=fields(b)
+ $('diff').innerHTML=['Message','Amount','Date','Agent path',...stages.slice(0,5),'Reason','Outcome','Refund'].map((name,i)=>{
+ let changed=left[i]!==right[i]
+ return '<div class="pair '+(changed?'changed':'')+'"><b>'+name+(changed?' •':'')+'</b><span>'+esc(left[i])+'</span><span>'+esc(right[i])+'</span></div>'
+ }).join('')
+}
+</script><script>
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()})
+document.getElementById('logout').onclick=async()=>{const r=await fetch('/auth/logout-admin',{method:'POST',headers:{'X-Studio':'1'}});if(r.ok)location.replace('/login')}
+</script></html>

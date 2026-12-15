@@ -1,0 +1,417 @@
+[
+  {
+    "order": "DS-1042",
+    "complaint": "My studio headphones arrived damaged. It is broken and I would like a refund.",
+    "events": [
+      {
+        "agent": "Intake",
+        "detail": "Damage · Normal priority · Damage",
+        "time": "2026-12-15T02:24:00.670+00:00"
+      },
+      {
+        "agent": "Policy",
+        "detail": "RET-30 · 4 days reported, limit 30. Date verified",
+        "time": "2026-12-15T02:24:01.960+00:00"
+      },
+      {
+        "agent": "Evidence",
+        "detail": "Merchant record · ₹7,999 · 2026-12-11 · Inspection: Damage. Invoice: No attachment",
+        "time": "2026-12-15T02:24:06.789+00:00"
+      },
+      {
+        "agent": "Risk",
+        "detail": "No amount, document or repeat-claim flags",
+        "time": "2026-12-15T02:24:06.789+00:00"
+      },
+      {
+        "agent": "Challenge",
+        "detail": "Merchant confirms damage and the policy checks agree",
+        "time": "2026-12-15T02:24:12.049+00:00"
+      },
+      {
+        "agent": "Resolution",
+        "detail": "Refund approved · The merchant confirmed damage within the return window.",
+        "time": "2026-12-15T02:24:12.970+00:00"
+      },
+      {
+        "agent": "Communication",
+        "detail": "Hi Anaya, thank you for contacting us about DS-1042. We’re sorry your item arrived damaged. Refund approved. The merchant confirmed damage within the return window. Refund approved for ₹7,999. Reply with any additional information.",
+        "time": "2026-12-15T02:24:12.970+00:00"
+      }
+    ],
+    "actions": [
+      {
+        "agent": "Customer Interaction",
+        "tool": "Other problem",
+        "result": "Damage",
+        "source": null,
+        "mode": "Qwen 2.5",
+        "options": [
+          "Refund or money back",
+          "Replacement, exchange or store credit",
+          "Other problem"
+        ],
+        "ms": 4658,
+        "time": "2026-12-15T02:24:00.670+00:00"
+      },
+      {
+        "agent": "Policy Intelligence",
+        "tool": "Check return window",
+        "result": "RET-30 · 4 days reported, limit 30",
+        "source": "Customer Interaction",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Check return window",
+          "Read damaged item clause"
+        ],
+        "ms": 1289,
+        "time": "2026-12-15T02:24:01.960+00:00"
+      },
+      {
+        "agent": "Fraud Detection",
+        "tool": "Read inspection",
+        "result": "Merchant finding: Damage",
+        "source": "Policy Intelligence",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Compare payment",
+          "Read inspection"
+        ],
+        "ms": 4828,
+        "time": "2026-12-15T02:24:06.789+00:00"
+      },
+      {
+        "agent": "Resolution Strategy",
+        "tool": "Proceed with verified damage claim",
+        "result": "Proceed with verified damage claim",
+        "source": "Fraud Detection",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Ask fraud agent to reconcile records",
+          "Ask policy agent for exceptions",
+          "Proceed with verified damage claim"
+        ],
+        "ms": 5260,
+        "time": "2026-12-15T02:24:12.049+00:00"
+      },
+      {
+        "agent": "Email Notification",
+        "tool": "Acknowledge damage",
+        "result": "We’re sorry your item arrived damaged.",
+        "source": "Resolution Strategy",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Acknowledge damage",
+          "Explain verification"
+        ],
+        "ms": 920,
+        "time": "2026-12-15T02:24:12.969+00:00"
+      }
+    ]
+  },
+  {
+    "order": "DS-1042",
+    "complaint": "My studio headphones arrived damaged. It is broken and I would like a refund.",
+    "events": [
+      {
+        "agent": "Intake",
+        "detail": "Damage · Normal priority · Damage",
+        "time": "2026-12-15T02:24:16.791+00:00"
+      },
+      {
+        "agent": "Policy",
+        "detail": "RET-30 · 4 days reported, limit 30. Date verified",
+        "time": "2026-12-15T02:24:18.358+00:00"
+      },
+      {
+        "agent": "Evidence",
+        "detail": "Merchant record · ₹7,999 · 2026-12-11 · Inspection: Damage. Invoice: No attachment",
+        "time": "2026-12-15T02:24:21.401+00:00"
+      },
+      {
+        "agent": "Risk",
+        "detail": "Previous claim for this order",
+        "time": "2026-12-15T02:24:21.401+00:00"
+      },
+      {
+        "agent": "Follow-up",
+        "detail": "Refund approved",
+        "time": "2026-12-15T02:24:26.106+00:00"
+      },
+      {
+        "agent": "Challenge",
+        "detail": "Previous claim for this order",
+        "time": "2026-12-15T02:24:27.883+00:00"
+      },
+      {
+        "agent": "Resolution",
+        "detail": "Needs review · Previous claim for this order.",
+        "time": "2026-12-15T02:24:28.842+00:00"
+      },
+      {
+        "agent": "Communication",
+        "detail": "Hi Anaya, thank you for contacting us about DS-1042. Please reply with any supporting order records. Needs review. Previous claim for this order. No cash refund has been issued. Reply with any additional information.",
+        "time": "2026-12-15T02:24:28.842+00:00"
+      },
+      {
+        "agent": "Human review",
+        "detail": "Declined · This order was already refunded.",
+        "time": "2026-12-15T02:24:29.258+00:00"
+      },
+      {
+        "agent": "Communication",
+        "detail": "Hi Anaya, thank you for contacting us about DS-1042.  Declined. This order was already refunded. No cash refund has been issued. Reply with any additional information.",
+        "time": "2026-12-15T02:24:29.258+00:00"
+      }
+    ],
+    "actions": [
+      {
+        "agent": "Customer Interaction",
+        "tool": "Other problem",
+        "result": "Damage",
+        "source": null,
+        "mode": "Qwen 2.5",
+        "options": [
+          "Refund or money back",
+          "Replacement, exchange or store credit",
+          "Other problem"
+        ],
+        "ms": 3508,
+        "time": "2026-12-15T02:24:16.791+00:00"
+      },
+      {
+        "agent": "Policy Intelligence",
+        "tool": "Check return window",
+        "result": "RET-30 · 4 days reported, limit 30",
+        "source": "Customer Interaction",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Check return window",
+          "Read damaged item clause"
+        ],
+        "ms": 1567,
+        "time": "2026-12-15T02:24:18.358+00:00"
+      },
+      {
+        "agent": "Fraud Detection",
+        "tool": "Search earlier claims",
+        "result": "Earlier outcomes: Refund approved",
+        "source": "Policy Intelligence",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Compare payment",
+          "Read inspection",
+          "Search earlier claims"
+        ],
+        "ms": 3042,
+        "time": "2026-12-15T02:24:21.401+00:00"
+      },
+      {
+        "agent": "Resolution Strategy",
+        "tool": "Ask fraud agent to reconcile records",
+        "result": "Ask fraud agent to reconcile records",
+        "source": "Fraud Detection",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Ask fraud agent to reconcile records",
+          "Ask policy agent for exceptions"
+        ],
+        "ms": 3201,
+        "time": "2026-12-15T02:24:24.603+00:00"
+      },
+      {
+        "agent": "Fraud Detection",
+        "tool": "Check prior decisions",
+        "result": "Refund approved",
+        "source": "Resolution Strategy",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Compare payment",
+          "Read inspection",
+          "Check prior decisions"
+        ],
+        "ms": 1503,
+        "time": "2026-12-15T02:24:26.106+00:00"
+      },
+      {
+        "agent": "Resolution Strategy",
+        "tool": "Refer to reviewer",
+        "result": "Review by support",
+        "source": "Fraud Detection",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Request additional details",
+          "Refer to reviewer"
+        ],
+        "ms": 1775,
+        "time": "2026-12-15T02:24:27.883+00:00"
+      },
+      {
+        "agent": "Email Notification",
+        "tool": "Invite supporting documents",
+        "result": "Please reply with any supporting order records.",
+        "source": "Resolution Strategy",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Offer human follow-up",
+          "Invite supporting documents"
+        ],
+        "ms": 959,
+        "time": "2026-12-15T02:24:28.842+00:00"
+      }
+    ]
+  },
+  {
+    "order": "DS-1043",
+    "complaint": "The speaker arrived broken. Could you replace it?",
+    "events": [
+      {
+        "agent": "Intake",
+        "detail": "Damage · Normal priority · Damage",
+        "time": "2026-12-15T02:24:32.878+00:00"
+      },
+      {
+        "agent": "Policy",
+        "detail": "EX-2 · Replacement needs human approval. Date verified",
+        "time": "2026-12-15T02:24:35.455+00:00"
+      },
+      {
+        "agent": "Evidence",
+        "detail": "Merchant record · ₹3,499 · 2026-12-07 · Inspection: Pending. Invoice: No attachment",
+        "time": "2026-12-15T02:24:36.989+00:00"
+      },
+      {
+        "agent": "Risk",
+        "detail": "No amount, document or repeat-claim flags",
+        "time": "2026-12-15T02:24:36.989+00:00"
+      },
+      {
+        "agent": "Follow-up",
+        "detail": "Refund requested: False. Alternative requested: True.",
+        "time": "2026-12-15T02:24:39.682+00:00"
+      },
+      {
+        "agent": "Challenge",
+        "detail": "Merchant inspection pending · Confirm customer preference",
+        "time": "2026-12-15T02:24:40.961+00:00"
+      },
+      {
+        "agent": "Resolution",
+        "detail": "Needs review · Merchant inspection pending. Confirm customer preference.",
+        "time": "2026-12-15T02:24:42.089+00:00"
+      },
+      {
+        "agent": "Communication",
+        "detail": "Hi Kabir, thank you for contacting us about DS-1043. Would you prefer a refund, replacement or store credit? Needs review. Merchant inspection pending. Confirm customer preference. No cash refund has been issued. Reply with any additional information.",
+        "time": "2026-12-15T02:24:42.089+00:00"
+      },
+      {
+        "agent": "Human review",
+        "detail": "Replacement · Confirmed with the shop.",
+        "time": "2026-12-15T02:24:42.280+00:00"
+      },
+      {
+        "agent": "Communication",
+        "detail": "Hi Kabir, thank you for contacting us about DS-1043.  Replacement. Confirmed with the shop. No cash refund has been issued. Reply with any additional information.",
+        "time": "2026-12-15T02:24:42.280+00:00"
+      }
+    ],
+    "actions": [
+      {
+        "agent": "Customer Interaction",
+        "tool": "Other problem",
+        "result": "Damage",
+        "source": null,
+        "mode": "Qwen 2.5",
+        "options": [
+          "Refund or money back",
+          "Replacement, exchange or store credit",
+          "Other problem"
+        ],
+        "ms": 3374,
+        "time": "2026-12-15T02:24:32.878+00:00"
+      },
+      {
+        "agent": "Policy Intelligence",
+        "tool": "Look up replacement rules",
+        "result": "EX-2 · Replacement needs human approval",
+        "source": "Customer Interaction",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Check return window",
+          "Read damaged item clause",
+          "Look up replacement rules"
+        ],
+        "ms": 2577,
+        "time": "2026-12-15T02:24:35.455+00:00"
+      },
+      {
+        "agent": "Fraud Detection",
+        "tool": "Read inspection",
+        "result": "Merchant finding: Pending",
+        "source": "Policy Intelligence",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Compare payment",
+          "Read inspection"
+        ],
+        "ms": 1534,
+        "time": "2026-12-15T02:24:36.989+00:00"
+      },
+      {
+        "agent": "Resolution Strategy",
+        "tool": "Ask customer agent to clarify remedy",
+        "result": "Ask customer agent to clarify remedy",
+        "source": "Fraud Detection",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Ask fraud agent to reconcile records",
+          "Ask policy agent for exceptions",
+          "Ask customer agent to clarify remedy"
+        ],
+        "ms": 1453,
+        "time": "2026-12-15T02:24:38.442+00:00"
+      },
+      {
+        "agent": "Customer Interaction",
+        "tool": "Check combined requests",
+        "result": "Refund requested: False. Alternative requested: True.",
+        "source": "Resolution Strategy",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Check combined requests",
+          "Verify issue category"
+        ],
+        "ms": 1240,
+        "time": "2026-12-15T02:24:39.682+00:00"
+      },
+      {
+        "agent": "Resolution Strategy",
+        "tool": "Refer to reviewer",
+        "result": "Review by support",
+        "source": "Customer Interaction",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Request additional details",
+          "Refer to reviewer"
+        ],
+        "ms": 1279,
+        "time": "2026-12-15T02:24:40.961+00:00"
+      },
+      {
+        "agent": "Email Notification",
+        "tool": "Ask which remedy is preferred",
+        "result": "Would you prefer a refund, replacement or store credit?",
+        "source": "Resolution Strategy",
+        "mode": "Qwen 2.5",
+        "options": [
+          "Offer human follow-up",
+          "Invite supporting documents",
+          "Ask which remedy is preferred"
+        ],
+        "ms": 1127,
+        "time": "2026-12-15T02:24:42.089+00:00"
+      }
+    ]
+  }
+]
